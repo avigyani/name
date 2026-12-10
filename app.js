@@ -12,7 +12,7 @@ function render(){
   if(q&&!(n[0].toLowerCase().includes(q)||n[1].includes(q)||n[2].toLowerCase().includes(q)))return false;
   return true});
  $('#count').textContent=(isDefault?'ಪ್ರಸಿದ್ಧ ':'')+list.length+' ಹೆಸರುಗಳು';
- $('#grid').innerHTML=list.slice(0,120).map(n=>`<article class="card"><h3>${n[0]}</h3><div class="kn">${n[1]}</div><p>${n[3]}</p><p>${n[2]}</p><div class="tags"><span class="tag">${n[4]==='boy'?'ಹುಡುಗ':'ಹುಡುಗಿ'}</span><span class="tag">${n[5]}</span><span class="tag">${n[6]}</span><span class="tag">ಅದೃಷ್ಟ ಸಂಖ್ಯೆ ${num(n[0])}</span></div></article>`).join('')||'<p style="text-align:center">ಹೆಸರು ಸಿಗಲಿಲ್ಲ</p>';
+ $('#grid').innerHTML=list.slice(0,120).map(n=>`<article class="card"><h3>${n[0]}</h3><div class="kn">${n[1]}</div>${n[3]?`<p>${n[3]}</p>`:''}<p>${n[2]}</p><div class="tags"><span class="tag">${n[4]==='boy'?'ಹುಡುಗ':n[4]==='girl'?'ಹುಡುಗಿ':'ಹುಡುಗ/ಹುಡುಗಿ'}</span><span class="tag">${n[5]}</span><span class="tag">${n[6]}</span><span class="tag">ಅದೃಷ್ಟ ಸಂಖ್ಯೆ ${num(n[0])}</span></div></article>`).join('')||'<p style="text-align:center">ಹೆಸರು ಸಿಗಲಿಲ್ಲ</p>';
 }
 document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{gender=b.dataset.g;document.querySelectorAll('[data-g]').forEach(x=>x.classList.toggle('on',x===b));render()});
 document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cat=b.dataset.c;document.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',x===b));render()});
@@ -23,8 +23,9 @@ const sug=$('#suggest');
 $('#search').addEventListener('input',e=>{
  const q=e.target.value.trim().toLowerCase();
  if(!q){sug.innerHTML='';sug.style.display='none';return}
- const m=NAMES.filter(n=>n[0].toLowerCase().startsWith(q)||n[1].startsWith(q)||n[0].toLowerCase().includes(q)).slice(0,8);
- sug.innerHTML=m.map(n=>`<button type="button" data-name="${n[0]}"><b>${n[0]}</b> <span>${n[1]}</span> <small>${n[3]}</small></button>`).join('');
+ const m=[];for(const n of NAMES){if(n[0].toLowerCase().startsWith(q)||n[1].startsWith(q)){m.push(n);if(m.length>=8)break}}
+ if(m.length<8)for(const n of NAMES){if(!m.includes(n)&&n[0].toLowerCase().includes(q)){m.push(n);if(m.length>=8)break}}
+ sug.innerHTML=m.map(n=>`<button type="button" data-name="${n[0]}"><b>${n[0]}</b> <span>${n[1]}</span> <small>${n[3]||n[2]}</small></button>`).join('');
  sug.style.display=m.length?'block':'none';
  sug.querySelectorAll('button').forEach(b=>b.onclick=()=>{$('#search').value=b.dataset.name;sug.style.display='none';render()});
 });
