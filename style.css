@@ -1,0 +1,27 @@
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans Kannada",sans-serif;background:#faf7f2;color:#1c1917;font-size:15px}
+header{background:#1c1917;color:#fff;padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
+header a{color:#fff;text-decoration:none;font-weight:700}
+nav a{margin-left:12px;font-weight:400;font-size:13px}
+.hero{background:linear-gradient(135deg,#7c2d12,#b45309);color:#fff;text-align:center;padding:28px 16px 22px}
+.hero h1{margin:0 0 6px;font-size:26px}.hero p{margin:0 0 16px;opacity:.9;font-size:14px}
+#search{width:min(560px,100%);padding:13px 16px;border:0;border-radius:999px;font-size:16px;outline:none}
+main{max-width:980px;margin:0 auto;padding:14px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0 10px}
+.chip{border:1px solid #d6d3d1;background:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:13px}
+.chip.on{background:#b45309;color:#fff;border-color:#b45309}
+.letters{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-bottom:12px}
+.letters button{width:30px;height:30px;border:1px solid #e7e5e4;background:#fff;border-radius:8px;cursor:pointer;font-size:13px}
+.letters button.on{background:#1c1917;color:#fff}
+#count{text-align:center;color:#78716c;font-size:13px;margin:4px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.card{background:#fff;border:1px solid #e7e5e4;border-radius:14px;padding:14px}
+.card h3{margin:0;font-size:19px}.card .kn{color:#b45309;font-size:17px;margin:2px 0 8px}
+.card p{margin:4px 0;font-size:14px}.tags{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap}
+.tag{background:#fef3c7;color:#92400e;border-radius:999px;padding:2px 9px;font-size:11px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:22px 0 6px}
+.badges a{background:#1c1917;color:#fff;text-decoration:none;border-radius:999px;padding:7px 14px;font-size:13px}
+.faq{background:#fff;border:1px solid #e7e5e4;border-radius:14px;padding:16px;margin-top:18px}
+.faq h2{font-size:18px;margin-top:0}.faq h3{font-size:15px;margin:14px 0 4px}.faq p{margin:0;font-size:14px;color:#44403c}
+footer{text-align:center;padding:20px 14px;color:#78716c;font-size:13px}
+footer a{color:#78716c;margin:0 8px}
+@media(max-width:560px){.grid{grid-template-columns:1fr 1fr}.card{padding:11px}.card h3{font-size:16px}}
