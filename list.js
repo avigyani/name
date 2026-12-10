@@ -40,4 +40,5 @@ $('#search').addEventListener('input',()=>{shown=100;render();suggest()});
 $('#search').addEventListener('focus',suggest);
 document.addEventListener('click',e=>{if(!e.target.closest('.searchwrap'))sug.style.display='none'});
 const sm=$('#showMore');if(sm)sm.addEventListener('click',()=>{shown+=100;render()});
+const q0=new URLSearchParams(location.search).get('q');if(q0){$('#search').value=q0}
 render();

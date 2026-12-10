@@ -1,6 +1,6 @@
 # Kannada Baby Name Meaning
 https://avigyani.com/name/
-Kannada baby boy and girl names with meaning in Kannada and English. 11376 names: Hindu, Muslim/Arabic, Christian, Latin and Kannada names, A-Z category pages.
+Kannada baby boy and girl names with meaning in Kannada and English. 95846 names: Hindu, Muslim/Arabic, Christian, Latin and Kannada names, A-Z category pages.
 Name data sources: Wiktionary (CC BY-SA), meesles/baby_names dataset (MIT).
 https://avigyani.com/name/
 https://avigyani.com/name/arabic.html
@@ -40,3 +40,5 @@ https://avigyani.com/name/letter-z.html
 https://avigyani.com/name/faq.html
 https://avigyani.com/name/privacy.html
 https://avigyani.com/name/refund.html
+https://avigyani.com/name/about.html
+https://avigyani.com/name/contact.html
