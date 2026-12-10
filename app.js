@@ -16,7 +16,7 @@ function render(){
 }
 document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{gender=b.dataset.g;document.querySelectorAll('[data-g]').forEach(x=>x.classList.toggle('on',x===b));render()});
 document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{cat=b.dataset.c;document.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',x===b));render()});
-const L=$('#letters');'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(c=>{const b=document.createElement('button');b.textContent=c;b.onclick=()=>{letter=letter===c?'':c;[...L.children].forEach(x=>x.classList.toggle('on',x.textContent===letter));render()};L.appendChild(b)});
+const L=$('#letters')||$('.letters');'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(c=>{const b=document.createElement('button');b.textContent=c;b.onclick=()=>{letter=letter===c?'':c;[...L.children].forEach(x=>x.classList.toggle('on',x.textContent===letter));render()};L.appendChild(b)});
 $('#search').addEventListener('input',render);render();
 
 const sug=$('#suggest');
