@@ -7,7 +7,7 @@ function render(){
  const isDefault=!q&&gender==='all'&&cat==='all'&&!letter;
  const list=(isDefault?NAMES.filter(n=>FAMOUS.includes(n[0])):NAMES).filter(n=>{
   if(gender!=='all'&&n[4]!==gender)return false;
-  if(cat!=='all'&&n[5]!==cat)return false;
+  if(cat!=='all'&&n[5]!==cat&&!(n[7]||[]).includes(cat))return false;
   if(letter&&!n[0].toUpperCase().startsWith(letter))return false;
   if(q&&!(n[0].toLowerCase().includes(q)||n[1].includes(q)||n[2].toLowerCase().includes(q)))return false;
   return true});
