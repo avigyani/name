@@ -16,7 +16,7 @@ function baseList(){
 }
 const BASE=baseList();
 let shown=100,current=BASE;
-function card(n){return `<article class="card"><h3>${esc(n[0])}</h3><div class="kn">${esc(n[1])}</div>${n[3]?`<p>${esc(n[3])}</p>`:''}<p>${esc(n[2])}</p><div class="tags"><span class="tag">${n[4]==='boy'?'ಹುಡುಗ':n[4]==='girl'?'ಹುಡುಗಿ':'ಹುಡುಗ/ಹುಡುಗಿ'}</span><span class="tag">${esc(n[5])}</span><span class="tag">${esc(n[6])}</span><span class="tag">ಅದೃಷ್ಟ ಸಂಖ್ಯೆ ${num(n[0])}</span></div></article>`}
+function card(n){return `<article class="card"><h3>${esc(n[0])}</h3><div class="kn">${esc(n[1])}</div>${n[3]?`<p>${esc(n[3])}</p>`:''}${n[2]?`<p>${esc(n[2])}</p>`:''}<div class="tags"><span class="tag">${n[4]==='boy'?'ಹುಡುಗ':n[4]==='girl'?'ಹುಡುಗಿ':'ಹುಡುಗ/ಹುಡುಗಿ'}</span><span class="tag">${esc(n[5])}</span>${n[6]?`<span class="tag">${esc(n[6])}</span>`:''}<span class="tag">ಅದೃಷ್ಟ ಸಂಖ್ಯೆ ${num(n[0])}</span></div></article>`}
 function render(){
   const q=$('#search').value.trim().toLowerCase();
   current=q?NAMES.filter(n=>matches(n,q)):BASE;
